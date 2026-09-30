@@ -6,7 +6,15 @@ import { LogoMarquee } from "@/components/LogoMarquee";
 import { SiteFooter } from "@/components/SiteFooter";
 import { SiteHeader } from "@/components/SiteHeader";
 import { WaveBackdrop, WaveLayer } from "@/components/WaveBackdrop";
-import { boardMembers, cohortPhotos, socialWeek, topics } from "@/lib/content";
+import {
+  boardMembers,
+  cohortPhotos,
+  partnerLogoSlots,
+  premierSponsor,
+  site,
+  socialWeek,
+  topics,
+} from "@/lib/content";
 import { isApplicationsOpen } from "@/lib/applications";
 
 export const dynamic = "force-dynamic";
@@ -218,14 +226,28 @@ export default function Home() {
                 key={member.name}
                 className="panel grid grid-cols-[112px_1fr] overflow-hidden rounded-[24px] md:grid-cols-[140px_1fr]"
               >
-                <div className="relative min-h-36">
-                  <Image
-                    src={member.image}
-                    alt={member.name}
-                    fill
-                    sizes="140px"
-                    className="object-cover"
-                  />
+                <div className="relative min-h-36 overflow-hidden">
+                  <div
+                    className="absolute"
+                    style={{
+                      width: `${member.zoom * 100}%`,
+                      height: `${member.zoom * 100}%`,
+                      left: `${member.focusX * (1 - member.zoom)}%`,
+                      top: `${member.focusY * (1 - member.zoom)}%`,
+                    }}
+                  >
+                    <Image
+                      src={member.image}
+                      alt={member.name}
+                      fill
+                      quality={90}
+                      sizes={`(min-width: 768px) ${Math.round(140 * member.zoom)}px, ${Math.round(112 * member.zoom)}px`}
+                      className="object-cover"
+                      style={{
+                        objectPosition: `${member.focusX}% ${member.focusY}%`,
+                      }}
+                    />
+                  </div>
                 </div>
                 <div className="flex flex-col justify-center p-5">
                   <h3 className="text-2xl font-black tracking-[-0.04em]">
@@ -250,34 +272,59 @@ export default function Home() {
           <FaqAccordion />
         </section>
 
-        {/*
         <section id="sponsor" className="mx-auto max-w-[1200px] px-5 py-16 md:px-8">
-          <div className="panel grid overflow-hidden rounded-[32px] lg:grid-cols-[1.1fr_0.9fr]">
-            <div className="p-6 md:p-10">
-              <SectionKicker>Sponsorship</SectionKicker>
-              <h2 className="headline mt-4 text-4xl md:text-5xl">
-                PARTNER WITH SCOPE USC
-              </h2>
-              <p className="mt-4 max-w-lg text-lg leading-[1.42] text-muted">
-                Help more USC students learn, build, and find a launchpad for
-                what comes next.
-              </p>
-              <div className="mt-8">
-                <TextLink href="/sponsorship">View sponsorship details</TextLink>
+          <SectionKicker>Sponsors</SectionKicker>
+          <h2 className="headline mt-4 max-w-3xl text-5xl md:text-6xl">
+            OUR INDUSTRY PARTNERS
+          </h2>
+          <p className="mt-4 max-w-2xl text-xl leading-[1.42] text-mist">
+            Companies sponsoring Scope and working with our members.
+          </p>
+
+          <article className="panel mt-10 overflow-hidden rounded-[32px] p-6 md:p-10">
+            <div className="grid items-center gap-8 lg:grid-cols-[0.7fr_1.3fr]">
+              <div>
+                <p className="kicker">{premierSponsor.role}</p>
+                <img
+                  src={premierSponsor.logo}
+                  alt={premierSponsor.name}
+                  className="mt-4 h-auto w-full max-w-sm"
+                />
               </div>
+              <p className="text-xl leading-[1.42] text-mist">
+                {premierSponsor.body}
+              </p>
             </div>
-            <div className="relative min-h-64">
-              <Image
-                src="/images/sponsorship-cover.png"
-                alt="Scope USC sponsorship deck cover"
-                fill
-                sizes="(min-width: 1024px) 480px, 100vw"
-                className="object-cover"
-              />
-            </div>
+          </article>
+
+          <p className="kicker mt-12">Current & Past Sponsors</p>
+          <div className="mt-4 grid grid-cols-2 gap-4 md:grid-cols-4">
+            {partnerLogoSlots.map((partner) => (
+              <div
+                key={partner.name}
+                className="panel relative aspect-[5/3] w-full overflow-hidden rounded-2xl"
+              >
+                <Image
+                  src={partner.logo}
+                  alt={`${partner.name} logo`}
+                  fill
+                  sizes="(min-width: 768px) 280px, 50vw"
+                  className="object-contain p-4 mix-blend-lighten"
+                />
+              </div>
+            ))}
           </div>
+          <p className="mt-12 max-w-2xl text-xl leading-[1.42] text-mist">
+            Interested in sponsoring Scope? Reach out to us at{" "}
+            <a
+              href={`mailto:${site.email}`}
+              className="underline underline-offset-4 hover:text-white"
+            >
+              {site.email}
+            </a>
+            .
+          </p>
         </section>
-        */}
 
         <WaveLayer>
           <WaveBackdrop

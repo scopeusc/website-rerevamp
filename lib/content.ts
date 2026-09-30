@@ -3,7 +3,7 @@ export const site = {
   title: "Scope",
   description:
     "Learn modern technologies, build real projects, and prepare for a career in tech with Scope at USC.",
-  email: "hello@scopeusc.com",
+  email: "scope@usc.edu",
   applicationsCloseAt: "2026-09-06T06:59:00.000Z",
 } as const;
 
@@ -59,46 +59,76 @@ export const cohortPhotos = [
   },
 ] as const;
 
+/**
+ * Board portraits. Crop each photo inside its card with:
+ * - focusX: 0 left, 50 center, 100 right
+ * - focusY: 0 top, 50 center, 100 bottom
+ * - zoom: 1 fills the frame; higher values zoom in
+ */
 export const boardMembers = [
   {
     name: "Anjolie Jain",
     role: "President",
-    image: "/images/anjolie-eboard.png",
+    image: "/images/eboard/anjolieeboard.jpg",
+    focusX: 65,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
     name: "Max Raffel",
     role: "President",
-    image: "/images/max-eboard.png",
+    image: "/images/eboard/maxeboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
-    name: "Anay Mody",
+    name: "Angelina Chou",
     role: "Director of Outreach",
-    image: "/images/anay-eboard.png",
+    image: "/images/eboard/angelinaeboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
-    name: "Joyce Ng",
+    name: "John Li",
     role: "Co-Director of Curriculum",
-    image: "/images/joyce-eboard.png",
+    image: "/images/eboard/johneboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
-    name: "Robert Garabetian",
+    name: "Angel Moreno Flores",
     role: "Co-Director of Curriculum",
-    image: "/images/robert-eboard.png",
+    image: "/images/eboard/angeleboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
-    name: "Katie Hahn",
+    name: "Connor Mao",
     role: "Director of Finance",
-    image: "/images/katie-eboard.png",
+    image: "/images/eboard/connoreboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
     name: "Hannah Lee",
     role: "Director of Events",
-    image: "/images/hannah-eboard.png",
+    image: "/images/eboard/hannaheboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
   {
-    name: "Janessa Techathamawong",
+    name: "Alexis Lo",
     role: "Director of Brand",
-    image: "/images/janessa-eboard.png",
+    image: "/images/eboard/alexiseboard.jpg",
+    focusX: 50,
+    focusY: 50,
+    zoom: 1.8,
   },
 ] as const;
 
@@ -154,6 +184,19 @@ export const alumniCompanies = [
   { name: "Snapchat", logo: "/images/alumni/snapchat-logo.png?v=2" },
   { name: "Coinbase", logo: "/images/alumni/Coinbase.svg" },
   { name: "LinkedIn", logo: "/images/alumni/LinkedIn_Logo.svg?v=2" },
+] as const;
+
+export const premierSponsor = {
+  name: "Fetch.ai",
+  role: "Premier sponsor",
+  logo: "/images/sponsors/fetchai.svg",
+  body: "Fetch.ai provides an open infrastructure for building smart, autonomous services. Using Fetch.ai technology it is possible for the technically curious to deploy AI Agents (bits of code) to create intelligent connections between each other and real world systems and devices.",
+} as const;
+
+/** Empty logo wells for companies sponsoring Scope or working with members. */
+export const partnerLogoSlots = [
+  { name: "Jane Street", logo: "/images/sponsors/janestreet.png" },
+  { name: "Qualcomm", logo: "/images/sponsors/Qualcomm-Logo.svg" },
 ] as const;
 
 export const sponsorship = {

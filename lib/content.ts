@@ -91,13 +91,14 @@ export const boardMembers = [
     zoom: 1.8,
   },
   {
-    name: "John Li",
-    role: "Co-Director of Curriculum",
-    image: "/images/eboard/johneboard.jpg",
+    name: "Alexis Lo",
+    role: "Director of Brand",
+    image: "/images/eboard/alexiseboard.jpg",
     focusX: 50,
     focusY: 50,
     zoom: 1.8,
   },
+
   {
     name: "Angel Moreno Flores",
     role: "Co-Director of Curriculum",
@@ -123,9 +124,9 @@ export const boardMembers = [
     zoom: 1.8,
   },
   {
-    name: "Alexis Lo",
-    role: "Director of Brand",
-    image: "/images/eboard/alexiseboard.jpg",
+    name: "John Li",
+    role: "Co-Director of Curriculum",
+    image: "/images/eboard/johneboard.jpg",
     focusX: 50,
     focusY: 50,
     zoom: 1.8,

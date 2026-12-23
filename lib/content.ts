@@ -152,7 +152,7 @@ export const faqs = [
   {
     question: "Who is eligible to apply?",
     answer:
-      "Scope is open to undergraduate USC students from all majors. While many of our members are computer science students or people interested in the technology field, we encourage and welcome members from other sectors, and love what their unique experiences and insights bring to the club.",
+      "Scope is open to USC students from all majors. While many of our members are computer science students or people interested in the technology field, we encourage and welcome members from other sectors, and love what their unique experiences and insights bring to the club.",
   },
   {
     question: "Do I need coding experience to join?",
